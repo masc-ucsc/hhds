@@ -23,7 +23,7 @@ bazel_dep(name = "abseil-cpp", version = "20250814.2") # 20240722.0.bcr.2")
 # file, so keep this commit in step with livehd's MODULE.bazel hlop pin.
 git_repository(
     name = "hlop",
-    commit = "0b5175f40d029c5101bb758f6a8b22eafcdfe95a",
+    commit = "fc07061d23e25dba96b2f068164c2a70327b61a6",
     remote = "https://github.com/masc-ucsc/hlop.git",
 )
 # For local co-development: local_repository(name = "hlop", path = "../hlop")
