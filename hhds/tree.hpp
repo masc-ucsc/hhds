@@ -329,7 +329,7 @@ private:
     return bitset_idx < static_cast<Tree_pos>(validity_stack.size()) && validity_stack[bitset_idx][bit_pos];
   }
 
-  inline void _set_data_valid(const Tree_pos& idx) noexcept {
+  inline void _set_data_valid(const Tree_pos& idx) {
     const auto bitset_idx = idx >> 6;
     const auto bit_pos    = idx & 63;
     if (bitset_idx >= static_cast<Tree_pos>(validity_stack.size())) {
