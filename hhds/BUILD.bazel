@@ -6,12 +6,9 @@ load("//tools:copt_default.bzl", "COPTS")
 
 exports_files(["tree.hpp"])
 
-# NOTE: keyed on `hhds_profiling`, NOT the plain `profiling` define that
-# embedding projects commonly use for their own perfetto build: nothing in hhds
-# reads HHDS_PROFILING today, and flipping this from an embedder's
-# `--define profiling=1` build would link a second perfetto SDK copy (v49 here,
-# whatever the embedder pins there) into one binary — duplicate symbols. The @com_google_perfetto http_archive in MODULE.bazel builds with
-# //tools:perfetto.BUILD so this arm resolves standalone.
+# Use a dedicated switch so an embedder's --define profiling=1 cannot
+# accidentally link a second copy of the Perfetto SDK into its binary.
+# Standalone builds use @com_google_perfetto from MODULE.bazel.
 config_setting(
     name = "use_profiling",
     values = {"define": "hhds_profiling=1"},
