@@ -23,7 +23,7 @@ bazel_dep(name = "abseil-cpp", version = "20250814.2") # 20240722.0.bcr.2")
 # file, so keep this commit in step with livehd's MODULE.bazel hlop pin.
 git_repository(
     name = "hlop",
-    commit = "fc07061d23e25dba96b2f068164c2a70327b61a6",
+    commit = "307ea91c6c2242ea2165e28e0eb6578a14a84878",
     remote = "https://github.com/masc-ucsc/hlop.git",
 )
 # For local co-development: local_repository(name = "hlop", path = "../hlop")
@@ -36,10 +36,10 @@ bazel_dep(name = "boost.graph", version = "1.93.0")
 # Perfetto
 http_archive(
     name = "com_google_perfetto",
-    url = "https://github.com/google/perfetto/archive/refs/tags/v49.0.tar.gz",
+    url = "https://github.com/google/perfetto/archive/refs/tags/v50.1.tar.gz",
     build_file = "//tools:perfetto.BUILD",
-    sha256 = "0871a92a162ac5655b7d724f9359b15a75c4e92472716edbc4227a64a4680be4",
-    strip_prefix = "perfetto-49.0/sdk",
+    sha256 = "c2230d04790eb50231a58616a3f1ff6dcf772d8e220333a7711605f99c5c6db9",
+    strip_prefix = "perfetto-50.1/sdk",
 )
 
 # emhash
@@ -64,10 +64,10 @@ bazel_dep(name = "iassert", version = "0.1.1")
 
 archive_override(
     module_name = "iassert",
-    integrity = "sha256-sMOp2bzYfLhVMYfFoliGIXKHAi3bZpTVTSD+2oXjMp8=",
-    strip_prefix = "iassert-0460fbd8405a96b3615be425df9066eba835fcf0",
+    integrity = "sha256-UdXsrNh06QH6PoOAyTxlD1HDyj1g3oZyRJcnY4/4ed0=",
+    strip_prefix = "iassert-5ad1ddb96d9ecce9f5269ce4b89ef1fa6d727a39",
     urls = [
-        "https://github.com/masc-ucsc/iassert/archive/0460fbd8405a96b3615be425df9066eba835fcf0.zip",
+        "https://github.com/masc-ucsc/iassert/archive/5ad1ddb96d9ecce9f5269ce4b89ef1fa6d727a39.zip",
     ],
 )
 
